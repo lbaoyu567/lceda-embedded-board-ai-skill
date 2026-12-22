@@ -32,7 +32,7 @@
 
 | 厂商 | 环境变量 | 默认模型 | 端点 |
 | --- | --- | --- | --- |
-| deepseek | `DEEPSEEK_API_KEY` | `deepseek-chat` | `https://api.deepseek.com` |
+| deepseek | `DEEPSEEK_API_KEY` | `deepseek-flash`（可选 `deepseek-v4-pro`，用 `--model` 覆盖） | `https://api.deepseek.com` |
 | doubao（火山方舟） | `ARK_API_KEY` | 需 `--model` 提供接入点 ID / 模型名 | `https://ark.cn-beijing.volces.com/api/v3` |
 
 其他 OpenAI 兼容端点可用 `baseUrl` 覆盖。

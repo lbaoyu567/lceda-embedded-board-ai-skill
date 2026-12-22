@@ -15,7 +15,7 @@ const PROVIDERS = {
   deepseek: {
     baseUrl: 'https://api.deepseek.com',
     env: 'DEEPSEEK_API_KEY',
-    defaultModel: 'deepseek-chat'
+    defaultModel: 'deepseek-flash'
   },
   doubao: {
     baseUrl: 'https://ark.cn-beijing.volces.com/api/v3',

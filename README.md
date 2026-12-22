@@ -85,7 +85,7 @@ lceda-embedded-board-ai-skill/
 
 | 厂商 | 模型名称 | 版本 | 样例 | 预期结果 | 运行命令 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- |
-| DeepSeek | `deepseek-chat` | 待实测 | 极简 LED 指示板需求 | 输出 4 器件 / 10 网络的板卡配置，通过 schema 校验 | `node scripts/model-parse.js --provider deepseek --requirement "..."` | 🔄 适配层就绪，待 API Key 实测 |
+| DeepSeek | `deepseek-flash`（V4.1-Flash） | 待实测 | 极简 LED 指示板需求 | 输出 4 器件 / 10 网络的板卡配置，通过 schema 校验 | `node scripts/model-parse.js --provider deepseek --requirement "..."` | 🔄 适配层就绪，待 API Key 实测 |
 | 豆包（火山方舟） | 接入点 ID 待定 | 待实测 | 极简 LED 指示板需求 | 同上 | `node scripts/model-parse.js --provider doubao --model <接入点ID> --requirement "..."` | 🔄 适配层就绪，待 API Key 实测 |
 
 > 按赛事规则：使用模型的作品须提供可复现运行记录，至少验证一家厂商；实测通过的厂商越多，兼容性加分越多。真实调用前先设置对应环境变量（`DEEPSEEK_API_KEY` / `ARK_API_KEY`）。
