@@ -22,7 +22,8 @@ const PROVIDERS = {
   doubao: {
     baseUrl: 'https://ark.cn-beijing.volces.com/api/v3',
     env: 'ARK_API_KEY',
-    defaultModel: '', // 方舟需填接入点 ID / 模型名，由调用方 --model 传入
+    // 默认便宜够用的 lite；--model 可换模型 ID 或接入点 ID
+    defaultModel: 'doubao-seed-2-1-lite-260915',
     requireKey: true
   },
   // 本地 Ollama（OpenAI 兼容端点，本机不鉴权；需具备 AVX2 CPU 或可用独显与足够内存）
@@ -58,15 +59,20 @@ function chatCompletion(opts) {
   }
   const model = opts.model || provider.defaultModel;
   if (!model) {
-    return Promise.resolve({ ok: false, provider: opts.provider, model: '', content: '', error: 'doubao(方舟) 必须通过 --model 提供接入点 ID / 模型名' });
+    return Promise.resolve({ ok: false, provider: opts.provider, model: '', content: '', error: '必须通过 --model 提供模型 ID / 接入点 ID' });
   }
   const baseUrl = opts.baseUrl || provider.baseUrl;
-  const body = JSON.stringify({
+  const payload = {
     model,
     messages: opts.messages,
     temperature: opts.temperature === undefined ? 0.2 : opts.temperature,
     response_format: { type: 'json_object' }
-  });
+  };
+  // 豆包默认可能开启深度思考；JSON 解析任务关闭思考，省 token 并避免思考链混入回复
+  if (opts.provider === 'doubao') {
+    payload.thinking = { type: 'disabled' };
+  }
+  const body = JSON.stringify(payload);
 
   return new Promise((resolve) => {
     let u;

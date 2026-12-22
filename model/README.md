@@ -33,10 +33,22 @@
 | 厂商 | 环境变量 | 默认模型 | 端点 |
 | --- | --- | --- | --- |
 | deepseek | `DEEPSEEK_API_KEY` | `deepseek-flash`（可选 `deepseek-v4-pro`，用 `--model` 覆盖） | `https://api.deepseek.com` |
-| doubao（火山方舟） | `ARK_API_KEY` | 需 `--model` 提供接入点 ID / 模型名 | `https://ark.cn-beijing.volces.com/api/v3` |
+| doubao（火山方舟） | `ARK_API_KEY` | `doubao-seed-2-1-lite-260915`（`--model` 可换模型 ID 或接入点 ID） | `https://ark.cn-beijing.volces.com/api/v3` |
 | ollama（本地） | 无需 Key | `qwen2.5:3b`（`--model` 覆盖） | `http://127.0.0.1:11434/v1` |
 
 其他 OpenAI 兼容端点可用 `--base-url` 覆盖。
+
+### 豆包（方舟）选型与价格
+
+方舟每个模型带一定免费调用额度，API 调用前需在「开通管理」页开通对应模型服务；调用可直接用模型 ID，也可用接入点 ID。常用档（元 / 百万 token，在线推理）：
+
+| 模型 ID | 输入 | 输出 | 说明 |
+| --- | --- | --- | --- |
+| `doubao-seed-2-1-lite-260915` | 0.80 | 2.70 | **默认推荐**：支持工具调用与结构化输出，便宜够用 |
+| `doubao-seed-2-0-mini-260428` | 0.40 起（短输入） | 4.00 起 | 更便宜，模型更小，JSON 合规率需实测 |
+| `doubao-seed-2-1-turbo-260628` | 3.00 | 15.00 | 更强，更贵 |
+
+适配层对豆包默认关闭深度思考（`thinking.type=disabled`），避免思考链混入 JSON、节省输出 token。
 
 ## 命令
 
@@ -48,9 +60,9 @@ node scripts/model-parse.js --dry-run --example case-1-led-board
 $env:DEEPSEEK_API_KEY="sk-..."
 node scripts/model-parse.js --provider deepseek --requirement "做一块 Type-C 供电的 LED 指示板"
 
-# 真实调用：豆包方舟（model 填接入点 ID）
+# 真实调用：豆包方舟（默认 lite；--model 可换模型 ID 或接入点 ID）
 $env:ARK_API_KEY="..."
-node scripts/model-parse.js --provider doubao --model <接入点ID> --requirement-file req.txt
+node scripts/model-parse.js --provider doubao --requirement-file req.txt
 
 # 本地 Ollama（先启动 ollama serve 并 `ollama pull qwen2.5:3b`）
 node scripts/model-parse.js --provider ollama --model qwen2.5:3b --requirement "做一块 Type-C 供电的 LED 指示板"
