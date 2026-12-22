@@ -91,3 +91,5 @@ node scripts/model-parse.js --provider ollama --base-url https://ollama.com/v1 -
 ## 实测记录口径（赛事要求）
 
 接入真实模型后，须在仓库 `README.md` 模型兼容表补齐：厂商、模型名称与版本、测试样例、预期结果、运行命令、实测结果。只统计实测通过的厂商；同一厂商只计一次。当前状态：**适配层与契约已就绪并通过离线自测，真实厂商实测待提供可用 API Key 后补跑。**
+
+Key 申请、开通模型、环境变量配置与验证步骤见 [`docs/model-key-setup.md`](../docs/model-key-setup.md)。

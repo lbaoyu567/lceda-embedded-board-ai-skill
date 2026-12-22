@@ -97,7 +97,8 @@ lceda-embedded-board-ai-skill/
 2. 克隆本仓库；`cli/` 与 `scripts/` 仅用 Node 内置模块，无需安装第三方依赖；
 3. 运行 `cli/detect.ps1` 确认桥接连通（`doctor` connected、versionMatch）；
 4. 按 `cases/` 下各案例的命令运行，对照预期结果核对；
-5. 导出资料落盘位置见各案例 `out/<案例>/` 与实测记录。
+5. 导出资料落盘位置见各案例 `out/<案例>/` 与实测记录；
+6. 模型 Key 申请、开通与环境变量配置见 [`docs/model-key-setup.md`](docs/model-key-setup.md)。
 
 ## 边界与限制
 
