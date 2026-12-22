@@ -56,7 +56,7 @@ node scripts/run-case.js --case case-1-led-board
 | --- | --- | --- | --- |
 | 案例 1 极简 LED 指示板 | `cases/case-1-led-board/` | 全链路生成 → 校验 → 导出 | ✅ 已端到端跑通（预览图 beta 受限，DRC 遗留项已标注） |
 | 案例 2 MCU 最小系统板 | `cases/case-2-mcu-minimal/` | 多器件、电源/地网络、网表核对、预览图 | ⚠️ 已端到端跑通（STM32F103C8T6 + LDO + 去耦 + SWD + 复位 + 指示灯；预览图 beta 受限，PCB 未布线飞线已标注） |
-| 案例 3 增量改版 | `cases/case-3-revision/` | 局部修改、保留未改动部分、改版复验 | ⬜ 待实现 |
+| 案例 3 增量改版 | `cases/case-3-revision/` | 局部修改、保留未改动部分、改版复验 | ⚠️ 已端到端跑通（基线上追加按键 + LED + 限流电阻，锁定部分保留、增量网络复验一致；预览图 beta 受限，PCB 未布线飞线已标注） |
 
 每个案例目录包含：需求描述、配置 JSON、运行命令、预期结果、实测记录。
 

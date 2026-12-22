@@ -1,0 +1,36 @@
+{
+  "baseline": "case-2-mcu-minimal",
+  "note": "在案例 2 基线工程上追加的增量器件；基线器件由 case-2-mcu-minimal/parts.json 提供，不在此重复。",
+  "parts": [
+    {
+      "role": "button",
+      "name": "轻触按键3*4*H",
+      "designator": "SW2",
+      "supplierId": "C9900017573",
+      "x": 450,
+      "y": 200,
+      "rotation": 0,
+      "note": "新增用户按键，接 PB0（KEY_IN）"
+    },
+    {
+      "role": "resistor",
+      "name": "RCC06031K00FKEA",
+      "designator": "R3",
+      "supplierId": "C1859322",
+      "x": 450,
+      "y": 250,
+      "rotation": 0,
+      "note": "新增 LED2 限流 1k"
+    },
+    {
+      "role": "led",
+      "name": "LED-0603R",
+      "designator": "LED2",
+      "supplierId": "C9900014854",
+      "x": 600,
+      "y": 250,
+      "rotation": 0,
+      "note": "新增一路指示灯（脚2=阳极A，脚1=阴极K）"
+    }
+  ]
+}

@@ -40,8 +40,13 @@ foreach ($c in $targets) {
   if (-not (Test-Path $dir)) { Write-Output "[跳过] 目录不存在: $dir"; continue }
   if (-not (Test-Path $parts)) { Write-Output "[跳过] 案例尚未实现（缺 parts.json）: $c"; continue }
 
-  $runner = Join-Path $root 'scripts/run-case.js'
-  & node $runner --case $c
+  if ($c -eq 'case-3-revision') {
+    $runner = Join-Path $root 'scripts/run-revision.js'
+    & node $runner
+  } else {
+    $runner = Join-Path $root 'scripts/run-case.js'
+    & node $runner --case $c
+  }
   if ($LASTEXITCODE -ne 0) {
     Write-Output "[失败] $c 退出码 $LASTEXITCODE"
     $failed += $c

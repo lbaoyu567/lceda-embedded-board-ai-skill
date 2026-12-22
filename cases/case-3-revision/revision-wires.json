@@ -1,0 +1,13 @@
+{
+  "nets": [
+    { "designator": "U1", "pin": "18", "net": "KEY_IN", "dx": -30, "dy": 0, "note": "PB0 用户按键输入" },
+    { "designator": "SW2", "pin": "1", "net": "KEY_IN", "dx": -30, "dy": 0, "note": "按键一端接 PB0" },
+    { "designator": "SW2", "pin": "2", "net": "GND", "dx": 30, "dy": 0, "note": "按键另一端接地" },
+
+    { "designator": "U1", "pin": "19", "net": "LED2_DRIVE", "dx": -30, "dy": 0, "note": "PB1 新增 LED 驱动" },
+    { "designator": "R3", "pin": "1", "net": "LED2_DRIVE", "dx": -30, "dy": 0, "note": "限流电阻接 PB1" },
+    { "designator": "R3", "pin": "2", "net": "LED2_ANODE", "dx": 30, "dy": 0, "note": "限流电阻接 LED2 阳极" },
+    { "designator": "LED2", "pin": "2", "net": "LED2_ANODE", "dx": 30, "dy": 0, "note": "阳极 A" },
+    { "designator": "LED2", "pin": "1", "net": "GND", "dx": -30, "dy": 0, "note": "阴极 K" }
+  ]
+}
