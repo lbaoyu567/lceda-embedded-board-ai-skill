@@ -11,7 +11,7 @@
 | A2 | CLI 桥接连通且版本一致 | `doctor` 返回 `connected:true`、`versionMatch:true` | ✅ | 本机已实测通过；运行模式 ONLINE |
 | A3 | 仓库含安装步骤、运行命令、各案例预期结果 | README + `cases/` 目录可照做复现 | 🔄 | 案例 1 命令与预期已落 `cases/case-1-led-board/case.md`；README 复现步骤待随案例 2/3 补齐 |
 | A4 | 至少 3 个可运行测试案例 | `tests/` 可一键跑通案例 1/2/3 | ✅ | 案例 1（LED 指示板）、案例 2（STM32 最小系统板）、案例 3（增量改版）均端到端跑通 |
-| A5 | 使用模型的作品留有可复现运行记录 | 记录模型厂商、名称、版本、样例、预期结果、运行命令 | ✅ | 已实测通过豆包方舟 `doubao-seed-2-1-lite-260915`（2.1-lite，版本 260915）：LED 指示板 6 器件/12 网络、MCU 最小系统板 15/41、增量改版 13/29，三例 errors 0（器件数随采样略有波动，以产物为准）；记录见 `out/model-case-*/model-result.json`，命令见 README 兼容表。本地 Ollama 路线已评估：本机无 AVX2、显存 1GB、内存余量约 3GB，不满足，仅预留接入口；DeepSeek 待 Key 补测 |
+| A5 | 使用模型的作品留有可复现运行记录 | 记录模型厂商、名称、版本、样例、预期结果、运行命令 | ✅ | 已实测通过两家：① 豆包方舟 `doubao-seed-2-1-lite-260915`（2.1-lite，260915）6/12、15/41、13/29；② DeepSeek `deepseek-flash`（后端 V4.1-Flash-1214）6/12、15/43、7/15；各三例 errors 0（器件数随采样略有波动，以产物为准）；记录见 `out/model-case-*/` 与 `*-ds/`，命令见 README 兼容表。本地 Ollama 路线已评估：本机无 AVX2、显存 1GB、内存余量约 3GB，不满足，仅预留接入口 |
 
 ## B. 生成工作流
 

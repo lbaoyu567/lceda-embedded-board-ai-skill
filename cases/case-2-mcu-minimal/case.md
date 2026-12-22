@@ -70,7 +70,7 @@ node scripts/run-case.js --case case-2-mcu-minimal
 | 网表一致性核对 | ✅ | 12 位号无缺失；网络对照见上表；未用 IO 悬空属预期 |
 | BOM / Gerber / 坐标 / 网表 | ✅ | BOM 7519B；Protel2 网表 12864B；Gerber 15727B；贴片坐标 8211B |
 | 预览图 | ⬜ beta 限制 | `pcb_RayTracerEngine.exportImage()` 无可用帧返回 null；板框与布局完成后再评估 |
-| 模型与版本 | ✅ | 经豆包方舟 `doubao-seed-2-1-lite-260915`（2.1-lite，260915）解析：15 器件 / 41 网络，schema errors 0；记录 `out/model-case-2-mcu-minimal/model-result.json`。板卡选型/料号/引脚由 CLI 库检索与脚本编排补齐 |
+| 模型与版本 | ✅ | 两家实测通过：豆包 `doubao-seed-2-1-lite-260915` 15/41（`out/model-case-2-mcu-minimal/`）；DeepSeek `deepseek-flash`（V4.1-Flash-1214）15/43（`out/model-case-2-mcu-minimal-ds/`）；均 schema errors 0。板卡选型/料号/引脚由 CLI 库检索与脚本编排补齐 |
 
 ### 产物清单（`out/case-2-mcu-minimal/`）
 

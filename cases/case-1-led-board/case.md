@@ -46,7 +46,7 @@ node scripts/run-case.js --case case-1-led-board
 | 网表核对 | ✅ | 4 位号无缺失；网络 `+5V`（USB1-B9/A9、R1-1、SW1-1）、`GND`（USB1-B12/A12、LED1-2、SW1-2）、`LED_ANODE`（R1-2、LED1-1） |
 | BOM / Gerber / 坐标 / 网表 | ✅ | BOM 6968B（4 器件入表，位号/料号齐全）；Gerber 10951B（铜箔/丝印/阻焊/钢网/板框/钻孔/飞线层齐全）；坐标 7205B（4 位号）；Protel2 网表 2671B |
 | 预览图 | ⬜ beta 限制 | `pcb_RayTracerEngine.exportImage()` 无可用帧返回 null；板框与布局完成后再评估 |
-| 模型与版本 | ✅ | 经豆包方舟 `doubao-seed-2-1-lite-260915`（2.1-lite，260915）解析：6 器件 / 12 网络，schema errors 0（器件数随采样略有波动）；记录 `out/model-case-1-led-board/model-result.json` |
+| 模型与版本 | ✅ | 两家实测通过：豆包 `doubao-seed-2-1-lite-260915` 6/12（`out/model-case-1-led-board/`）；DeepSeek `deepseek-flash`（V4.1-Flash-1214）6/12（`out/model-case-1-led-board-ds/`）；均 schema errors 0，器件数随采样略有波动 |
 
 ### 产物清单（`out/case-1-led-board/`）
 

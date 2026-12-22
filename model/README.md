@@ -92,6 +92,11 @@ node scripts/model-parse.js --provider ollama --base-url https://ollama.com/v1 -
 
 接入真实模型后，须在仓库 `README.md` 模型兼容表补齐：厂商、模型名称与版本、测试样例、预期结果、运行命令、实测结果。只统计实测通过的厂商；同一厂商只计一次。
 
-**实测记录（2026-12-23）**：豆包方舟 `doubao-seed-2-1-lite-260915`（2.1-lite）三例真实解析通过——LED 指示板 6 器件/12 网络、MCU 最小系统板 15/41、增量改版 13/29，schema errors 0；器件数随模型采样略有波动，以产物为准。产物 `out/model-case-*/model-result.json`；离线自测产物隔离在 `out/dry-run-*/`。DeepSeek flash 待 Key 补测；Ollama 本地/Cloud 仅预留接入口。
+**实测记录（2026-12-23）**，两家厂商各三例真实解析通过，schema errors 0（器件数随采样略有波动，以产物为准）：
+
+- 豆包方舟 `doubao-seed-2-1-lite-260915`（2.1-lite）：6/12、15/41、13/29，产物 `out/model-case-*/model-result.json`；
+- DeepSeek `deepseek-flash`（后端 V4.1-Flash-1214）：6/12、15/43、7/15，产物 `out/model-case-*-ds/model-result.json`。
+
+离线自测产物隔离在 `out/dry-run-*/`；Ollama 本地/Cloud 仅预留接入口。
 
 Key 申请、开通模型、环境变量配置与验证步骤见 [`docs/model-key-setup.md`](../docs/model-key-setup.md)。
