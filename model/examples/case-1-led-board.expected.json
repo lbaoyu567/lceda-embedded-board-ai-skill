@@ -1,0 +1,23 @@
+{
+  "projectName": "极简 LED 指示板",
+  "summary": "Type-C 5V 供电，板载 LED 电源指示灯（1k 限流）与一个轻触按键，全部共地。",
+  "powerRails": ["+5V", "GND"],
+  "parts": [
+    { "role": "connector", "name": "TYPE-C", "designator": "USB1", "note": "Type-C 5V 供电口" },
+    { "role": "resistor", "name": "1K 电阻", "designator": "R1", "note": "LED 限流电阻 1k" },
+    { "role": "led", "name": "LED", "designator": "LED1", "note": "电源指示灯" },
+    { "role": "button", "name": "按键", "designator": "SW1", "note": "轻触按键" }
+  ],
+  "nets": [
+    { "designator": "USB1", "pin": "B9", "net": "+5V", "note": "VBUS" },
+    { "designator": "USB1", "pin": "A9", "net": "+5V", "note": "VBUS" },
+    { "designator": "USB1", "pin": "B12", "net": "GND", "note": "GND" },
+    { "designator": "USB1", "pin": "A12", "net": "GND", "note": "GND" },
+    { "designator": "R1", "pin": "1", "net": "+5V", "note": "限流电阻上端" },
+    { "designator": "R1", "pin": "2", "net": "LED_ANODE", "note": "限流电阻下端 → LED 阳极" },
+    { "designator": "LED1", "pin": "1", "net": "LED_ANODE", "note": "阳极" },
+    { "designator": "LED1", "pin": "2", "net": "GND", "note": "阴极" },
+    { "designator": "SW1", "pin": "1", "net": "+5V", "note": "按键一端" },
+    { "designator": "SW1", "pin": "2", "net": "GND", "note": "按键另一端" }
+  ]
+}

@@ -36,6 +36,8 @@
 | `export-one.js` | 单项制造资料导出（一次一个产物），File/Blob 转 base64 回传 | 1 / 2 / 3 |
 | `apply-revision.js` | 原工程增量改版并复验（案例 3，待实现） | 3 |
 
+> `model-parse.js` 为 Node 侧模型适配入口（不经 `invoke`）：自然语言 → 板卡配置 JSON；离线自测 `--dry-run`，真实调用见 `model/README.md`。
+
 ## 已验证坑位（本机 4.1.128，beta）
 
 - **建工程必须激活**：`createProject` 后必须再 `openProject(uuid)`，否则 `createBoard` 返回 undefined。

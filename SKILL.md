@@ -24,7 +24,7 @@ description: >-
 
 ## 2. 工作流
 
-1. **需求解析**：把自然语言整理为板卡配置 JSON（主控、供电、下载/调试口、按键、指示灯、排针、外设）；需求或取值不明确时先问用户，不要臆造工程名、目录或选型。
+1. **需求解析**：把自然语言整理为板卡配置 JSON（主控、供电、下载/调试口、按键、指示灯、排针、外设）；模型解析走 `model/` 适配层（契约见 `model/schema.js`），料号/坐标/精确引脚不由模型给出，分别由库检索、布局补齐；需求或取值不明确时先问用户，不要臆造工程名、目录或选型。
 2. **建工程**：`open` / `DMT_Project.createProject`，回读 projectId、原理图、图页、PCB 身份信息。
 3. **放器件**：优先用原理图 Source API（`SCH_SourcePrimitiveComponent`）；库检索先查 `LIB_LibrariesList` / `LIB_PanelLibrary`。放置后回读位号与属性。
 4. **连线与网络**：`SCH_SourcePrimitiveWire.add` 连线，`SCH_SourcePrimitiveAttribute.addNetLabel` 打网络标签；电源/地/总线/接口按规范命名。
