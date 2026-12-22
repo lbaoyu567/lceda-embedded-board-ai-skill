@@ -58,7 +58,7 @@ node scripts/run-revision.js
 | 改版后网表核对 | ✅ | 15 位号无缺失；增量网络 `KEY_IN`（U1.18/SW2.1）、`LED2_DRIVE`（U1.19/R3.1）、`LED2_ANODE`（R3.2/LED2.2） |
 | BOM / Gerber / 坐标 / 网表 | ✅ | BOM 7521B（15 器件）；Protel2 网表 15398B；Gerber 17069B；贴片坐标 8422B |
 | 预览图 | ⬜ beta 限制 | `exportImage()` 无可用帧返回 null；板框与布局完成后再评估 |
-| 模型与版本（若经模型链路） | ⬜ | 本案例由 CLI 脚本直连跑通，尚未经大模型链路 |
+| 模型与版本 | ✅ | 经豆包方舟 `doubao-seed-2-1-lite-260915`（2.1-lite，260915）解析：整板配置 13 器件 / 29 网络，schema errors 0；记录 `out/model-case-3-revision/model-result.json`。增量锁定与成员比对由 `run-revision.js` 闭环复验，模型层不做位号差分 |
 
 ### 产物清单（`out/case-3-revision/`）
 

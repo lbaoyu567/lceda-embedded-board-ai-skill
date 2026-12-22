@@ -34,7 +34,9 @@ function parseArgv(argv) {
 
 const args = parseArgv(process.argv);
 const example = args.example || 'case-1-led-board';
-const outDir = path.join(root, args.out || path.join('out', 'model-' + example));
+// 离线自测产物与真实调用产物分目录，避免 dry-run 覆盖 live 记录
+const defaultDir = args['dry-run'] ? path.join('out', 'dry-run-' + example) : path.join('out', 'model-' + example);
+const outDir = path.join(root, args.out || defaultDir);
 fs.mkdirSync(outDir, { recursive: true });
 
 function readRequirement() {

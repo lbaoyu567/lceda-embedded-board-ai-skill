@@ -86,10 +86,10 @@ lceda-embedded-board-ai-skill/
 | 厂商 | 模型名称 | 版本 | 样例 | 预期结果 | 运行命令 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- |
 | DeepSeek | `deepseek-flash`（V4.1-Flash） | 待实测 | 极简 LED 指示板需求 | 输出 4 器件 / 10 网络的板卡配置，通过 schema 校验 | `node scripts/model-parse.js --provider deepseek --requirement "..."` | 🔄 适配层就绪，待 API Key 实测 |
-| 豆包（火山方舟） | `doubao-seed-2-1-lite-260915`（2.1-lite） | 待实测 | 极简 LED 指示板需求 | 同上 | `node scripts/model-parse.js --provider doubao --requirement "..."` | 🔄 适配层就绪，待 API Key 与模型开通后实测 |
+| 豆包（火山方舟） | `doubao-seed-2-1-lite-260915`（Doubao-Seed-2.1-lite） | 260915 | LED 指示板 / MCU 最小系统板 / 增量改版三例 | 三例均通过 schema 校验、errors 0；料号/坐标留空由库检索与布局补齐 | `node scripts/model-parse.js --provider doubao --requirement "..."`（`--out` 指定产物目录） | ✅ 实测通过（2026-12-23）：6 器件/12 网络、15/41、13/29（器件数随模型采样略有波动，以产物为准）；记录见 `out/model-case-*/model-result.json` |
 | Ollama（本地 / Cloud） | 本地 `qwen2.5:3b`；Cloud 如 `gpt-oss:20b` | 未实测 | 极简 LED 指示板需求 | 同上 | 本地：`--provider ollama --model qwen2.5:3b`；Cloud：`--provider ollama --base-url https://ollama.com/v1 --model gpt-oss:20b` | ⛔ 本地：本机无 AVX2、显存 1GB、内存余量约 3GB，不满足；Cloud：不支持结构化输出、免费额度有限，仅预留接入口 |
 
-> 按赛事规则：使用模型的作品须提供可复现运行记录，至少验证一家厂商；实测通过的厂商越多，兼容性加分越多。云端调用前先设置对应环境变量（`DEEPSEEK_API_KEY` / `ARK_API_KEY`）；本地 Ollama 无需 Key。
+> 按赛事规则：使用模型的作品须提供可复现运行记录，至少验证一家厂商；实测通过的厂商越多，兼容性加分越多。已实测通过一家（豆包 2.1-lite）；DeepSeek 待 Key 补测。云端调用前先设置对应环境变量（`DEEPSEEK_API_KEY` / `ARK_API_KEY`）；本地 Ollama 无需 Key。
 
 ## 复现说明
 
