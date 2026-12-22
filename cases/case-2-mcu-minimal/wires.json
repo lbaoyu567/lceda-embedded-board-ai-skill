@@ -1,0 +1,61 @@
+{
+  "nets": [
+    { "designator": "J1", "pin": "B9", "net": "+5V", "dx": -30, "dy": 0, "note": "VBUS" },
+    { "designator": "J1", "pin": "A9", "net": "+5V", "dx": 30, "dy": 0, "note": "VBUS" },
+    { "designator": "J1", "pin": "B12", "net": "GND", "dx": -30, "dy": 0, "note": "GND" },
+    { "designator": "J1", "pin": "A12", "net": "GND", "dx": 30, "dy": 0, "note": "GND" },
+
+    { "designator": "U2", "pin": "3", "net": "+5V", "dx": -30, "dy": 0, "note": "LDO VIN" },
+    { "designator": "U2", "pin": "1", "net": "GND", "dx": -30, "dy": 0, "note": "ADJ/GND" },
+    { "designator": "U2", "pin": "2", "net": "3V3", "dx": -30, "dy": 0, "note": "LDO VOUT" },
+    { "designator": "U2", "pin": "4", "net": "3V3", "dx": 30, "dy": 0, "note": "LDO VOUT(散热片)" },
+
+    { "designator": "C1", "pin": "1", "net": "+5V", "dx": 0, "dy": -30, "note": "LDO 输入电容上端" },
+    { "designator": "C1", "pin": "2", "net": "GND", "dx": 0, "dy": 30, "note": "LDO 输入电容下端" },
+
+    { "designator": "C2", "pin": "1", "net": "3V3", "dx": 0, "dy": -30, "note": "LDO 输出电容上端" },
+    { "designator": "C2", "pin": "2", "net": "GND", "dx": 0, "dy": 30, "note": "LDO 输出电容下端" },
+
+    { "designator": "C3", "pin": "1", "net": "3V3", "dx": 0, "dy": -30, "note": "MCU 去耦上端" },
+    { "designator": "C3", "pin": "2", "net": "GND", "dx": 0, "dy": 30, "note": "MCU 去耦下端" },
+
+    { "designator": "C4", "pin": "1", "net": "3V3", "dx": 0, "dy": -30, "note": "MCU 去耦上端" },
+    { "designator": "C4", "pin": "2", "net": "GND", "dx": 0, "dy": 30, "note": "MCU 去耦下端" },
+
+    { "designator": "U1", "pin": "1", "net": "3V3", "dx": -30, "dy": 0, "note": "VBAT" },
+    { "designator": "U1", "pin": "9", "net": "3V3", "dx": -30, "dy": 0, "note": "VDDA" },
+    { "designator": "U1", "pin": "24", "net": "3V3", "dx": -30, "dy": 0, "note": "VDD_1（左列）" },
+    { "designator": "U1", "pin": "36", "net": "3V3", "dx": 30, "dy": 0, "note": "VDD_2" },
+    { "designator": "U1", "pin": "48", "net": "3V3", "dx": 30, "dy": 0, "note": "VDD_3" },
+
+    { "designator": "U1", "pin": "8", "net": "GND", "dx": -30, "dy": 0, "note": "VSSA" },
+    { "designator": "U1", "pin": "23", "net": "GND", "dx": -30, "dy": 0, "note": "VSS_1" },
+    { "designator": "U1", "pin": "35", "net": "GND", "dx": 30, "dy": 0, "note": "VSS_2" },
+    { "designator": "U1", "pin": "47", "net": "GND", "dx": 30, "dy": 0, "note": "VSS_3" },
+    { "designator": "U1", "pin": "44", "net": "GND", "dx": 30, "dy": 0, "note": "BOOT0 下拉" },
+
+    { "designator": "U1", "pin": "7", "net": "NRST", "dx": -30, "dy": 0, "note": "复位" },
+    { "designator": "U1", "pin": "34", "net": "SWDIO", "dx": 30, "dy": 0, "note": "SWDIO" },
+    { "designator": "U1", "pin": "37", "net": "SWCLK", "dx": 30, "dy": 0, "note": "SWCLK" },
+    { "designator": "U1", "pin": "2", "net": "LED_DRIVE", "dx": -30, "dy": 0, "note": "PC13 指示灯驱动" },
+    { "designator": "U1", "pin": "30", "net": "UART_TX", "dx": 30, "dy": 0, "note": "PA9 串口 TX" },
+    { "designator": "U1", "pin": "31", "net": "UART_RX", "dx": 30, "dy": 0, "note": "PA10 串口 RX" },
+
+    { "designator": "J2", "pin": "1", "net": "3V3", "dx": -30, "dy": 0, "note": "SWD 3V3" },
+    { "designator": "J2", "pin": "2", "net": "SWDIO", "dx": -30, "dy": 0, "note": "SWDIO" },
+    { "designator": "J2", "pin": "3", "net": "SWCLK", "dx": -30, "dy": 0, "note": "SWCLK" },
+    { "designator": "J2", "pin": "4", "net": "GND", "dx": -30, "dy": 0, "note": "SWD GND" },
+
+    { "designator": "R1", "pin": "1", "net": "3V3", "dx": -30, "dy": 0, "note": "NRST 上拉上端" },
+    { "designator": "R1", "pin": "2", "net": "NRST", "dx": 30, "dy": 0, "note": "NRST 上拉下端" },
+
+    { "designator": "SW1", "pin": "1", "net": "NRST", "dx": -30, "dy": 0, "note": "复位键一端" },
+    { "designator": "SW1", "pin": "2", "net": "GND", "dx": 30, "dy": 0, "note": "复位键另一端" },
+
+    { "designator": "R2", "pin": "1", "net": "LED_DRIVE", "dx": -30, "dy": 0, "note": "限流电阻接 PC13" },
+    { "designator": "R2", "pin": "2", "net": "LED_ANODE", "dx": 30, "dy": 0, "note": "限流电阻接 LED 阳极" },
+
+    { "designator": "LED1", "pin": "2", "net": "LED_ANODE", "dx": 30, "dy": 0, "note": "阳极 A" },
+    { "designator": "LED1", "pin": "1", "net": "GND", "dx": -30, "dy": 0, "note": "阴极 K" }
+  ]
+}
