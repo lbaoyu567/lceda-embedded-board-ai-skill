@@ -9,18 +9,28 @@
  */
 
 const https = require('https');
+const http = require('http');
 const { URL } = require('url');
 
 const PROVIDERS = {
   deepseek: {
     baseUrl: 'https://api.deepseek.com',
     env: 'DEEPSEEK_API_KEY',
-    defaultModel: 'deepseek-flash'
+    defaultModel: 'deepseek-flash',
+    requireKey: true
   },
   doubao: {
     baseUrl: 'https://ark.cn-beijing.volces.com/api/v3',
     env: 'ARK_API_KEY',
-    defaultModel: '' // 方舟需填接入点 ID / 模型名，由调用方 --model 传入
+    defaultModel: '', // 方舟需填接入点 ID / 模型名，由调用方 --model 传入
+    requireKey: true
+  },
+  // 本地 Ollama（OpenAI 兼容端点，本机不鉴权；需具备 AVX2 CPU 或可用独显与足够内存）
+  ollama: {
+    baseUrl: 'http://127.0.0.1:11434/v1',
+    env: '',
+    defaultModel: 'qwen2.5:3b',
+    requireKey: false
   }
 };
 
@@ -41,8 +51,9 @@ function chatCompletion(opts) {
   if (!provider) {
     return Promise.resolve({ ok: false, provider: opts.provider, model: '', content: '', error: `未知厂商: ${opts.provider}（可选: ${Object.keys(PROVIDERS).join(', ')}）` });
   }
-  const apiKey = opts.apiKey || process.env[provider.env];
-  if (!apiKey) {
+  const requireKey = provider.requireKey !== false;
+  const apiKey = opts.apiKey || (provider.env ? process.env[provider.env] : '');
+  if (requireKey && !apiKey) {
     return Promise.resolve({ ok: false, provider: opts.provider, model: '', content: '', error: `未找到 API Key：请设置环境变量 ${provider.env}（或传入 apiKey）` });
   }
   const model = opts.model || provider.defaultModel;
@@ -64,17 +75,18 @@ function chatCompletion(opts) {
     } catch (e) {
       return resolve({ ok: false, provider, model, content: '', error: `baseUrl 非法: ${e.message}` });
     }
-    const req = https.request(
+    const transport = u.protocol === 'http:' ? http : https;
+    const req = transport.request(
       {
         hostname: u.hostname,
-        port: u.port || 443,
+        port: u.port || (u.protocol === 'http:' ? 80 : 443),
         path: u.pathname + u.search,
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${apiKey}`,
-          'Content-Length': Buffer.byteLength(body)
-        }
+        headers: Object.assign(
+          { 'Content-Type': 'application/json' },
+          apiKey ? { 'Authorization': `Bearer ${apiKey}` } : {},
+          { 'Content-Length': Buffer.byteLength(body) }
+        )
       },
       (res) => {
         let chunks = '';

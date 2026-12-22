@@ -34,8 +34,9 @@
 | --- | --- | --- | --- |
 | deepseek | `DEEPSEEK_API_KEY` | `deepseek-flash`（可选 `deepseek-v4-pro`，用 `--model` 覆盖） | `https://api.deepseek.com` |
 | doubao（火山方舟） | `ARK_API_KEY` | 需 `--model` 提供接入点 ID / 模型名 | `https://ark.cn-beijing.volces.com/api/v3` |
+| ollama（本地） | 无需 Key | `qwen2.5:3b`（`--model` 覆盖） | `http://127.0.0.1:11434/v1` |
 
-其他 OpenAI 兼容端点可用 `baseUrl` 覆盖。
+其他 OpenAI 兼容端点可用 `--base-url` 覆盖。
 
 ## 命令
 
@@ -50,7 +51,18 @@ node scripts/model-parse.js --provider deepseek --requirement "做一块 Type-C 
 # 真实调用：豆包方舟（model 填接入点 ID）
 $env:ARK_API_KEY="..."
 node scripts/model-parse.js --provider doubao --model <接入点ID> --requirement-file req.txt
+
+# 本地 Ollama（先启动 ollama serve 并 `ollama pull qwen2.5:3b`）
+node scripts/model-parse.js --provider ollama --model qwen2.5:3b --requirement "做一块 Type-C 供电的 LED 指示板"
 ```
+
+### 本地模型硬件门槛（Ollama）
+
+本地路线仅在具备下列条件之一的机器上才可用；本机（AMD Athlon II X4 651、12GB 内存空闲约 3GB、GT 630 1GB）**不满足**，未安装也未实测：
+
+- CPU 支持 AVX2（Haswell 及以后），或有显存 ≥6GB 的可用独显做 CUDA/加速；纯无向量扩展的老 CPU 只能退到最慢兼容库，小模型推理极慢且偶发非法指令。
+- 内存余量 ≥4GB（3B 量化模型约占 2GB，1.5B 约占 1GB）。
+- 模型需稳定输出严格 schema JSON；1.5B 以下小模型指令遵循弱，JSON 合规率低，需预留重试。
 
 结果写入 `out/<目录>/model-result.json`，含 `provider / model / requirement / config / validation / raw / timestamp`。
 

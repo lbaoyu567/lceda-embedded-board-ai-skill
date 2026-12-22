@@ -7,6 +7,7 @@
  * 真实模型调用（需先设置对应环境变量 API Key）：
  *   node scripts/model-parse.js --provider deepseek --requirement "做一块 Type-C 供电的 LED 指示板"
  *   node scripts/model-parse.js --provider doubao --model <方舟接入点ID> --requirement-file req.txt
+ *   node scripts/model-parse.js --provider ollama --model qwen2.5:3b --requirement "做一块 Type-C 供电的 LED 指示板"
  *
  * 结果写入 out/<案例或时间戳>/model-result.json。
  */
@@ -68,10 +69,12 @@ function readRequirement() {
     };
   } else {
     if (!requirement) throw new Error('缺少 --requirement "<文本>" 或 --requirement-file <路径>');
-    if (!args.provider) throw new Error('真实调用需指定 --provider deepseek|doubao');
+    if (!args.provider) throw new Error('真实调用需指定 --provider deepseek|doubao|ollama');
     const res = await parseRequirement({
       provider: args.provider,
       model: args.model || undefined,
+      apiKey: args['api-key'] || undefined,
+      baseUrl: args['base-url'] || undefined,
       requirement,
       context: args['context-file'] ? JSON.parse(fs.readFileSync(path.resolve(args['context-file']), 'utf8')) : undefined
     });
