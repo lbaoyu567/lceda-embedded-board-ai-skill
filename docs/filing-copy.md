@@ -104,7 +104,7 @@ chore: 初始化嵌入式板卡 AI 设计助手 Skill 仓库与案例 1 全链�
 嵌入式板卡 AI 设计助手：自然语言描述需求，经嘉立创 EDA CLI 完成建工程、放器件、连线、DRC/网表校验与制造资料导出，支持在原工程上增量改版。
 
 案例：1) 极简 LED 指示板 2) MCU 最小系统板 3) 增量改版。
-仓库与复现说明：<GitHub 仓库链接>
+仓库与复现说明：https://github.com/lbaoyu567/lceda-embedded-board-ai-skill
 模型：<厂商 / 名称 / 版本>
 ```
 
