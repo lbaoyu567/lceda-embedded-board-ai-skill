@@ -87,7 +87,7 @@ lceda-embedded-board-ai-skill/
 | --- | --- | --- | --- | --- | --- | --- |
 | DeepSeek | `deepseek-flash`（V4.1-Flash） | 待实测 | 极简 LED 指示板需求 | 输出 4 器件 / 10 网络的板卡配置，通过 schema 校验 | `node scripts/model-parse.js --provider deepseek --requirement "..."` | 🔄 适配层就绪，待 API Key 实测 |
 | 豆包（火山方舟） | `doubao-seed-2-1-lite-260915`（2.1-lite） | 待实测 | 极简 LED 指示板需求 | 同上 | `node scripts/model-parse.js --provider doubao --requirement "..."` | 🔄 适配层就绪，待 API Key 与模型开通后实测 |
-| 本地 Ollama | `qwen2.5:3b`（示例） | 未实测 | 极简 LED 指示板需求 | 同上 | `node scripts/model-parse.js --provider ollama --model qwen2.5:3b --requirement "..."` | ⛔ 本机硬件不满足（无 AVX2、显存 1GB、内存余量约 3GB），仅预留接入口 |
+| Ollama（本地 / Cloud） | 本地 `qwen2.5:3b`；Cloud 如 `gpt-oss:20b` | 未实测 | 极简 LED 指示板需求 | 同上 | 本地：`--provider ollama --model qwen2.5:3b`；Cloud：`--provider ollama --base-url https://ollama.com/v1 --model gpt-oss:20b` | ⛔ 本地：本机无 AVX2、显存 1GB、内存余量约 3GB，不满足；Cloud：不支持结构化输出、免费额度有限，仅预留接入口 |
 
 > 按赛事规则：使用模型的作品须提供可复现运行记录，至少验证一家厂商；实测通过的厂商越多，兼容性加分越多。云端调用前先设置对应环境变量（`DEEPSEEK_API_KEY` / `ARK_API_KEY`）；本地 Ollama 无需 Key。
 

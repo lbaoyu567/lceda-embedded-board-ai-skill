@@ -26,10 +26,11 @@ const PROVIDERS = {
     defaultModel: 'doubao-seed-2-1-lite-260915',
     requireKey: true
   },
-  // 本地 Ollama（OpenAI 兼容端点，本机不鉴权；需具备 AVX2 CPU 或可用独显与足够内存）
+  // Ollama：本地推理（127.0.0.1，不鉴权）；也可 --base-url 切到 Ollama Cloud（https://ollama.com/v1），云端需 OLLAMA_API_KEY。
+  // 注意：Ollama Cloud 模型目前不支持结构化输出，且免费额度有限/需充 credits，仅作备选端点。
   ollama: {
     baseUrl: 'http://127.0.0.1:11434/v1',
-    env: '',
+    env: 'OLLAMA_API_KEY',
     defaultModel: 'qwen2.5:3b',
     requireKey: false
   }

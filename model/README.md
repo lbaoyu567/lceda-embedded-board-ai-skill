@@ -66,15 +66,25 @@ node scripts/model-parse.js --provider doubao --requirement-file req.txt
 
 # 本地 Ollama（先启动 ollama serve 并 `ollama pull qwen2.5:3b`）
 node scripts/model-parse.js --provider ollama --model qwen2.5:3b --requirement "做一块 Type-C 供电的 LED 指示板"
+
+# Ollama Cloud（云端推理，不占本机；需 OLLAMA_API_KEY，模型用 :cloud 对应的云端名）
+$env:OLLAMA_API_KEY="..."
+node scripts/model-parse.js --provider ollama --base-url https://ollama.com/v1 --model gpt-oss:20b --requirement "做一块 Type-C 供电的 LED 指示板"
 ```
 
-### 本地模型硬件门槛（Ollama）
+### Ollama 两条路线与限制
 
-本地路线仅在具备下列条件之一的机器上才可用；本机（AMD Athlon II X4 651、12GB 内存空闲约 3GB、GT 630 1GB）**不满足**，未安装也未实测：
+**本地推理（免费，吃本机硬件）**：仅在具备下列条件之一的机器上才可用；本机（AMD Athlon II X4 651、12GB 内存空闲约 3GB、GT 630 1GB）**不满足**，未安装也未实测：
 
 - CPU 支持 AVX2（Haswell 及以后），或有显存 ≥6GB 的可用独显做 CUDA/加速；纯无向量扩展的老 CPU 只能退到最慢兼容库，小模型推理极慢且偶发非法指令。
 - 内存余量 ≥4GB（3B 量化模型约占 2GB，1.5B 约占 1GB）。
 - 模型需稳定输出严格 schema JSON；1.5B 以下小模型指令遵循弱，JSON 合规率低，需预留重试。
+
+**Ollama Cloud（云端推理，不占本机）**：可通过 `--base-url https://ollama.com/v1` + `OLLAMA_API_KEY` 接入，但本项目不推荐作为主路线：
+
+- 官方明确 Cloud 模型**目前不支持结构化输出**，`response_format: json_object` 不被保证，严格 schema JSON 的合规风险高。
+- 免费额度有限或已调整为按量付费，云模型基本需要购买 credits 或订阅 Pro；托管主要在海外，国内直连稳定性需自行验证。
+- 云端多为开源权重模型，指令遵循相对直连商用模型弱；如需云端，优先 DeepSeek 直连或豆包方舟。
 
 结果写入 `out/<目录>/model-result.json`，含 `provider / model / requirement / config / validation / raw / timestamp`。
 
