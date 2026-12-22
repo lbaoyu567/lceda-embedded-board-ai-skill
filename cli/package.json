@@ -1,0 +1,13 @@
+{
+  "name": "lceda-embedded-board-ai-skill-cli",
+  "version": "0.1.0",
+  "private": true,
+  "description": "嘉立创 EDA 专业版 CLI 调用封装（参赛作品配套）",
+  "main": "client.js",
+  "scripts": {
+    "detect": "pwsh -File detect.ps1 -Doctor"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

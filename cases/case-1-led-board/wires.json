@@ -1,0 +1,17 @@
+{
+  "nets": [
+    { "designator": "USB1", "pin": "B9", "net": "+5V", "dx": -30, "dy": 0, "note": "VBUS" },
+    { "designator": "USB1", "pin": "A9", "net": "+5V", "dx": 30, "dy": 0, "note": "VBUS" },
+    { "designator": "USB1", "pin": "B12", "net": "GND", "dx": -30, "dy": 0, "note": "GND" },
+    { "designator": "USB1", "pin": "A12", "net": "GND", "dx": 30, "dy": 0, "note": "GND" },
+
+    { "designator": "R1", "pin": "1", "net": "+5V", "dx": -30, "dy": 0, "note": "限流电阻上端" },
+    { "designator": "R1", "pin": "2", "net": "LED_ANODE", "dx": 30, "dy": 0, "note": "限流电阻下端 → LED 阳极" },
+
+    { "designator": "LED1", "pin": "1", "net": "LED_ANODE", "dx": -30, "dy": 0, "note": "阳极" },
+    { "designator": "LED1", "pin": "2", "net": "GND", "dx": 30, "dy": 0, "note": "阴极" },
+
+    { "designator": "SW1", "pin": "1", "net": "+5V", "dx": -30, "dy": 0, "note": "按键一端" },
+    { "designator": "SW1", "pin": "2", "net": "GND", "dx": 30, "dy": 0, "note": "按键另一端" }
+  ]
+}

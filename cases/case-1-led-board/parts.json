@@ -1,0 +1,45 @@
+{
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "parts": [
+    {
+      "role": "connector",
+      "name": "TYPE-C",
+      "designator": "USB1",
+      "supplierId": "C9900012652",
+      "x": 160,
+      "y": 160,
+      "rotation": 0,
+      "note": "Type-C 5V 供电口"
+    },
+    {
+      "role": "resistor",
+      "name": "AXIAL0.5 1K/0.5W/1%",
+      "designator": "R1",
+      "supplierId": "C9900018938",
+      "x": 220,
+      "y": 200,
+      "rotation": 0,
+      "note": "LED 限流电阻 1k"
+    },
+    {
+      "role": "led",
+      "name": "LED",
+      "designator": "LED1",
+      "supplierId": "C9900015665",
+      "x": 320,
+      "y": 200,
+      "rotation": 0,
+      "note": "指示灯"
+    },
+    {
+      "role": "button",
+      "name": "按键",
+      "designator": "SW1",
+      "supplierId": "C9900024939",
+      "x": 220,
+      "y": 120,
+      "rotation": 0,
+      "note": "轻触按键"
+    }
+  ]
+}
